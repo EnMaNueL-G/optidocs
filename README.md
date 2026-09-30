@@ -4,64 +4,75 @@
 
 # OptiDocs
 
-### Tu asistente de IA **100 % local**: chatea con tus documentos, programa, optimiza tu PC y móviles — sin nube, sin telemetría, sin que tus datos salgan de tu equipo.
-
-Parte de la suite **[OptiSuite](https://optisuite.app)** · creado por **Enmanuel Gil**
-
-[![Descargar](https://img.shields.io/badge/⬇_Descargar-OptiDocs_Portable-6366f1?style=for-the-badge)](https://github.com/EnMaNueL-G/optidocs/releases/latest)
+[![Descargar](https://img.shields.io/badge/⬇_Descargar-OptiDocs_Portable-6366f1?style=for-the-badge)](https://github.com/EnMaNueL-G/optidocs/releases/latest/download/OptiDocs-Portable.zip)
 &nbsp;
 [![Windows](https://img.shields.io/badge/Windows_10/11-0a7?style=for-the-badge&logo=windows)](#)
 
 </div>
 
----
+**Asistente de IA que funciona en tu PC: chatea con tus documentos con citas.** Carga PDFs, Word, notas,
+Markdown, CSV o código y pregunta en lenguaje natural: OptiDocs responde citando el documento (y la página,
+en PDF). **Local por defecto y sin telemetría**; internet y el motor en la nube son opcionales y los activas tú.
 
-OptiDocs es un asistente de inteligencia artificial que funciona **enteramente en tu equipo**. Carga tus PDFs, Word, código o notas y **pregúntale en lenguaje natural**: te responde citando el documento y la página exactos. Y va mucho más allá de los documentos: tiene su **propia IA local**, navega internet cuando tú quieras, programa, edita su propio proyecto, **diagnostica y optimiza tu PC y tus móviles por ADB**, y **gestiona APIs** — todo bajo tu control.
+Parte de la suite **[OptiSuite](https://optisuite.app)** · Windows 10/11 (64 bits) · por Enmanuel Gil.
 
-> 🔒 **Privacidad absoluta:** ni tus documentos, ni tus conversaciones, ni tus datos salen de tu ordenador. Sin nube. Sin telemetría. Sin anuncios.
+## Descarga
 
-## ✨ Qué hace
+[**OptiDocs-Portable.zip**](https://github.com/EnMaNueL-G/optidocs/releases/latest/download/OptiDocs-Portable.zip)
+(~250 MB). Extrae el ZIP y abre `OptiDocs.exe`. La primera vez descarga los modelos de IA que elijas.
 
-- **🧠 IA local propia** — descarga un modelo (Qwen2.5) una vez y funciona **sin depender de servidores externos**. También puede usar LM Studio u Ollama si los prefieres.
-- **📄 Chat con tus documentos (RAG)** — PDF, Word, TXT, Markdown, CSV, código… con **citas** del documento y la página.
-- **🧩 Memoria que aprende** — dile *"recuerda que…"* y lo recordará para siempre. Todo editable y en local.
-- **🌐 Internet opcional** — busca y **lee páginas web reales**, citando las fuentes (lo activas tú con un botón).
-- **💻 Programación** — genera, repara y optimiza código (modelos Qwen-Coder) con bloques de código y botón de copiar.
-- **🩺 Diagnóstico y optimización** — analiza tu **PC** (CPU, RAM, discos, procesos) y tus **móviles Android por ADB** (batería, almacenamiento, bloatware) y propone — y ejecuta — optimizaciones.
-- **🔌 Gestión de APIs** — llama a cualquier servicio web/REST con tus claves guardadas en local.
-- **🎙️ Voz** — lee las respuestas en voz alta y dictado por voz.
-- **🖼️ Imágenes** — lee el texto de imágenes (OCR local) y editor de imagen integrado.
-- **🗂️ Proyectos y conversaciones** independientes · **🌗 tema claro/oscuro** · **✓ corrector ortográfico** · **modos** (Estándar, Directo, Programador, Creativo, Personalizado).
+## Qué hace
 
-## 📸 Capturas
+- **Chat con documentos (RAG local)**: embeddings `multilingual-e5-small` + re-ranking, todo en tu CPU. Citas
+  clicables a la fuente (con número de página en PDF). Varias conversaciones, cada una con sus documentos.
+- **IA integrada** (llama.cpp vía `node-llama-cpp`, GPU por Vulkan o CPU): modelos Qwen2.5 que se descargan
+  una vez desde Hugging Face — versión fijada y **comprobada con SHA-256**. También LM Studio / Ollama.
+- **Memoria editable** (`MEMORY.md`): le enseñas con «recuerda que…» y puedes editarla cuando quieras.
+- **OCR de imágenes** (Tesseract) · **lectura en voz alta** con las voces de Windows.
+- **Modo Creador** (con clave): diagnóstico de PC y Android (ADB) y un agente que puede ejecutar comandos,
+  editar archivos del proyecto, llamar a APIs o usar un navegador **— siempre con tu aprobación**.
+
+## Capturas
 
 | Chat con citas | Modo programador |
 |---|---|
 | ![Chat](assets/shot-optidocs-main.png) | ![Código](assets/shot-optidocs-code.png) |
 
-| Búsqueda organizada | Ajustes |
+| Solo búsqueda | Ajustes |
 |---|---|
 | ![Búsqueda](assets/shot-optidocs-search.png) | ![Ajustes](assets/shot-optidocs-settings.png) |
 
-## ⬇️ Descargar
+## Seguridad del agente
 
-Descarga la última versión en **[Releases](https://github.com/EnMaNueL-G/optidocs/releases/latest)** (portable para Windows 10/11; descomprime y ejecuta `OptiDocs.exe`). Los modelos de IA se descargan dentro de la app la primera vez.
+Un documento o una web pueden contener instrucciones ocultas para la IA. Por eso **el proceso principal pide
+confirmación** (ventana de Windows) antes de cualquier acción que cambie algo o salga a Internet: comandos,
+ADB, guardar archivos, llamadas a API (mostrando a qué servidor van y qué claves se envían), navegador y
+memoria. Solo las lecturas inocuas (listar, consultar estado) van sin preguntar. Además:
 
-## 🔐 Privacidad y filosofía
+- Lista de comandos bloqueados (formatear, borrar el sistema, etc.) y archivos solo dentro de la carpeta del proyecto.
+- La clave de Creador se guarda con scrypt y el modo se bloquea solo tras 20 minutos sin uso.
+- Las claves de API y de la nube se guardan cifradas con la protección de Windows (DPAPI).
 
-OptiDocs sigue el principio de OptiSuite: **herramientas que respetan tu sistema y tu privacidad**. Todo el procesamiento (embeddings, IA, OCR, vector store) ocurre en tu equipo. Lo único que sale a internet es lo que **tú** decides buscar al activar el modo internet.
+## Privacidad (lo que sale a internet y cuándo)
 
-## ❤️ Apoya el proyecto
+- **Nunca**: telemetría, estadísticas ni anuncios.
+- **Una vez**: los modelos (embeddings, re-ranking, IA integrada, idiomas del OCR) desde Hugging Face / el CDN de Tesseract.
+- **Solo si lo activas**: 🌐 internet (busca en DuckDuckGo/Wikipedia y lee páginas), ☁️ motor en la nube
+  (Groq/OpenRouter: tu pregunta y los fragmentos relevantes van a ese proveedor), y las acciones de API/navegador del agente.
 
-Sin anuncios ni telemetría. Si te resulta útil:
-**[Ko-fi](https://ko-fi.com/optisuite)** · **[Liberapay](https://liberapay.com/OptiSuite.app)** · Binance Pay ID `1140153333`
+## Límites
 
----
+- Los PDF escaneados (sin texto) todavía no se leen; el OCR es para imágenes.
+- Leer imágenes con la IA requiere un modelo con visión en LM Studio/Ollama.
+- La calidad depende del modelo: uno local pequeño no programa como una IA grande en la nube.
 
-<div align="center">
+## Apoya el proyecto
 
-⭐ **¿Te gusta?** Dale una estrella — al llegar a **1000 estrellas** se liberará el código fuente.
+Sin anuncios ni telemetría. Donación voluntaria por Binance:
 
-Hecho con 🔵🟡 por **Enmanuel Gil** · [optisuite.app](https://optisuite.app)
+- **Binance Pay ID:** `1165745950`
+- **USDT (BSC · BEP-20):** `0xb6f6731a4ea87f8e1fd6f44f48b5bc4204571f08`
 
-</div>
+— Web: **https://optisuite.app** · Soporte: **support@optisuite.app**
+
+El código fuente de OptiDocs no es público; este repositorio contiene las descargas (Releases) y la documentación.
